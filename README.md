@@ -1,13 +1,7 @@
 # Elementary CSS
 
-Shared web styles for buttons, text fields, and tags. They use the existing `.elementary-btn`, `.elementary-text-field`, and `.elementary-tag` classes.
+Styles for buttons, text fields, and tags. Written entirely by Codex.
 
-Load the stylesheet before your project's overrides.
+![Elementary CSS buttons, text fields, and tags](screenshot.png)
 
-```html
-<link rel="stylesheet" href="https://felixding.github.io/elementary-css/v1/elementary.css" referrerpolicy="no-referrer">
-```
-
-Edit `src/` and push to `master`. GitHub Actions compiles the stylesheet and deploys it to the same URL. Keep existing classes working on `v1` so deployed sites can pick up updates safely.
-
-To build locally, run `npm ci` and `npm run build`. The output is `dist/v1/elementary.css`.
+[Hosted stylesheet](https://felixding.github.io/elementary-css/v1/elementary.css) · [Release packages](https://github.com/felixding/elementary-css/releases) · [GPLv3](LICENSE)

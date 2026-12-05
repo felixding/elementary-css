@@ -3,6 +3,12 @@ name: Publish Elementary CSS
 on:
   push:
     branches: [master]
+    paths:
+      - 'src/**'
+      - '.node-version'
+      - '.github/workflows/pages.yml'
+      - 'package*.json'
+      - 'LICENSE'
   workflow_dispatch:
 
 concurrency:
@@ -27,6 +33,49 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+      - name: Pack the release stylesheet
+        run: |
+          version="1.0.$GITHUB_RUN_NUMBER"
+          npm version "$version" --no-git-tag-version --ignore-scripts
+          css=dist/v1/elementary.css
+          sed "s|https://github.com/felixding/elementary-css \*/|https://github.com/felixding/elementary-css/tree/v$version */|" "$css" > "$RUNNER_TEMP/elementary.css"
+          mv "$RUNNER_TEMP/elementary.css" "$css"
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP"
+          mv "$RUNNER_TEMP/felixding-elementary-css-$version.tgz" "$RUNNER_TEMP/elementary-css.tgz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: elementary-css-package
+          path: ${{ runner.temp }}/elementary-css.tgz
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: elementary-css-package
+          path: ${{ runner.temp }}
+      - name: Publish the versioned CSS package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="v1.0.$GITHUB_RUN_NUMBER"
+          latest="$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name 2>/dev/null || true)"
+          if [[ "$latest" =~ ^v1\.0\.([0-9]+)$ ]] && (( BASH_REMATCH[1] > GITHUB_RUN_NUMBER )); then
+            exit 0
+          fi
+          case "$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null || true)" in
+            false) exit 0 ;;
+            true) ;;
+            *) gh release create "$tag" --draft --target "$GITHUB_SHA" --title "$tag" --notes 'Compiled Elementary CSS.' ;;
+          esac
+          gh release upload "$tag" "$RUNNER_TEMP/elementary-css.tgz" --clobber
+          gh release edit "$tag" --draft=false --latest
 
   deploy:
     needs: build
