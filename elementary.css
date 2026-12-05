@@ -1,0 +1,341 @@
+@charset "UTF-8";
+/* Elementary Button Styles */
+/* Shared between browser extension and Rails app */
+/* Uses CSS custom properties for runtime theming + SCSS for enhanced features */
+.elementary-btn {
+  --color: #171717;
+  --color-transparency: 100%;
+  --text-shadow-color: #000;
+  --text-shadow-color-transparency: 100%;
+  --border-color: rgba(0,0,0,.2);
+  --border-color-transparency: 100%;
+  --border-radius: 0.25em;
+  --background-color: transparent;
+  --background-color-transparency: 100%;
+  --background-image: linear-gradient(180deg,hsla(0,0%,100%,.2),rgba(0,0,0,.05));
+  --background-image: none;
+  /* default */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -webkit-text-decoration: none;
+  appearance: none;
+  background-image: var(--background-image);
+  background-color: color-mix(in srgb, var(--background-color) var(--background-color-transparency), transparent);
+  border: 1px solid color-mix(in srgb, var(--border-color) var(--border-color-transparency), transparent);
+  border-radius: var(--border-raidus);
+  /* inset shadow: inner border around, top highlight, bottom shadow, outer shadow under */
+  color: color-mix(in srgb, var(--color) var(--color-transparency), transparent);
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  text-shadow: 0 1px color-mix(in srgb, var(--text-shadow-color) var(--text-shadow-color-transparency), transparent);
+  transition: all 0.1s ease-in;
+  box-shadow: inset 0 0 0 1px hsla(0, 0%, 100%, 0.05), inset 0 1px 0 0 hsla(0, 0%, 100%, 0.45), inset 0 -1px 0 0 hsla(0, 0%, 100%, 0.15), 0 1px 2px 0 rgba(0, 0, 0, 0.15);
+  vertical-align: middle;
+  /* transition-colors */
+  transition-property: text-shadow box-shadow color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  /* px-3 */
+  padding-left: 0.75em;
+  padding-right: 0.75em;
+  /* py-1 */
+  padding-top: 0.25em;
+  padding-bottom: 0.25em;
+}
+.elementary-btn:hover {
+  --background-color: #f2f2f2;
+  --background-color-change: 20%;
+  background-color: color-mix(in srgb, var(--background-color) calc(var(--background-color-transparency) - var(--background-color-change)), transparent);
+}
+.elementary-btn:disabled, .elementary-btn[disabled=disabled] {
+  cursor: not-allowed;
+  --value: 20%;
+  --color-transparency: var(--value);
+  --text-shadow-color-transparency: var(--value);
+  --background-color-transparency: var(--value);
+  --border-color-transparency: var(--value);
+}
+.elementary-btn:disabled:hover, .elementary-btn[disabled=disabled]:hover {
+  --background-color-change: 0%;
+}
+.elementary-btn:focus {
+  /*border-color: rgba(77,156,209,.8);*/
+  /*box-shadow: inset 0 0 0 1px hsla(0,0%,100%,.05),inset 0 1px 0 0 hsla(0,0%,100%,.45),inset 0 -1px 0 0 hsla(0,0%,100%,.15),0 3px 6px rgba(12,128,200,.16),0 3px 6px rgba(12,128,200,.23);*/
+  -webkit-text-decoration: none;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px hsla(0, 0%, 100%, 0.05), inset 0 1px 0 0 hsla(0, 0%, 100%, 0.45), inset 0 -1px 0 0 hsla(0, 0%, 100%, 0.15), 0 3px 6px color-mix(in srgb, var(--background-color) 16%, transparent), 0 3px 6px color-mix(in srgb, var(--background-color) 23%, transparent);
+  outline: none;
+}
+.elementary-btn:active {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05), 0 1px 0 0 hsla(0, 0%, 100%, 0.3);
+}
+.elementary-btn {
+  /* white */
+}
+.elementary-btn.elementary-btn-white {
+  --text-shadow-color: #fff;
+}
+.elementary-btn {
+  /* tab trigger*/
+}
+.elementary-btn.elementary-btn-tab {
+  --text-shadow-color: #fff;
+}
+.elementary-btn.elementary-btn-tab:not(:last-child) {
+  border-right: 0;
+}
+.elementary-btn.elementary-btn-tab:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.elementary-btn.elementary-btn-tab:last-child {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.elementary-btn.elementary-btn-tab:not(:first-child):not(:last-child) {
+  border-radius: 0;
+}
+.elementary-btn.elementary-btn-tab:hover {
+  --background-color: #eee;
+}
+.elementary-btn.elementary-btn-tab[data-state=active] {
+  --background-color: #ccc;
+  box-shadow: inset 0 1px 1px 0 #c6c6c6;
+}
+.elementary-btn.elementary-btn-tab[data-state=active]:hover {
+  background-color: color-mix(in srgb, var(--background-color) calc(var(--background-color-transparency) + 0%), transparent);
+}
+.elementary-btn {
+  /* Shared white text with dark shadow */
+}
+.elementary-btn.elementary-btn-deep-blue, .elementary-btn.elementary-btn-red, .elementary-btn.elementary-btn-dark, .elementary-btn.elementary-btn-orange, .elementary-btn.elementary-btn-purple, .elementary-btn.elementary-btn-green {
+  --color: #fff;
+  /*&:disabled {*/
+  /*--color-transparency: 10%;*/
+  /*--text-shadow-transparency: 10%;*/
+  /*--background-color-transparency: 10%;*/
+  /*--border-color-transparency: 10%;*/
+  /*}*/
+}
+.elementary-btn {
+  /* blue */
+}
+.elementary-btn.elementary-btn-blue {
+  --background-color: #BEDCFF;
+  --border-color: #75B3FF;
+  --text-shadow-color: #fff;
+}
+.elementary-btn {
+  /* deep-blue */
+}
+.elementary-btn.elementary-btn-deep-blue {
+  --background-color: #3689e6;
+  --border-color: #599de0;
+}
+.elementary-btn {
+  /* grey */
+}
+.elementary-btn.elementary-btn-grey {
+  --background-color: #d8d8d8;
+  --text-shadow-color: #fff;
+}
+.elementary-btn {
+  /* red */
+}
+.elementary-btn.elementary-btn-red {
+  --background-color: #fd3742;
+  --border-color: #c81e26;
+}
+.elementary-btn {
+  /* link */
+}
+.elementary-btn.elementary-btn-link {
+  --background-image: none;
+  --border-color: transparent;
+  --text-shadow-color: #fff;
+  box-shadow: none;
+}
+.elementary-btn {
+  /* dark */
+}
+.elementary-btn.elementary-btn-dark {
+  --background-color: #485a6c;
+}
+.elementary-btn {
+  /* yellow */
+}
+.elementary-btn.elementary-btn-yellow {
+  --background-color: #f9c440;
+  --text-shadow-color: #fff;
+}
+.elementary-btn {
+  /* orange */
+}
+.elementary-btn.elementary-btn-orange {
+  --background-color: #f37329;
+}
+.elementary-btn {
+  /* purple */
+}
+.elementary-btn.elementary-btn-purple {
+  --background-color: #7a36b1;
+  /*box-shadow: inset 0 0 0 1px hsla(0,0%,100%,.05),inset 0 1px 0 0 hsla(0,0%,100%,.45),inset 0 -1px 0 0 hsla(0,0%,100%,.15),0 3px 6px rgba(122,54,177,.16),0 3px 6px rgba(122,54,177,.23)*/
+}
+.elementary-btn {
+  /* green */
+}
+.elementary-btn.elementary-btn-green {
+  --background-color: #68b723;
+}
+
+/* Elementary Input Styles */
+/*@apply w-full bg-white border border-gray-300 text-gray-900 px-4 py-2 rounded-xs focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50;*/
+/* Shared between browser extension and Rails app */
+/* Uses CSS custom properties for runtime theming + SCSS for enhanced features */
+.elementary-text-field {
+  --background-color: #ffffff;
+  --border-color: #d1d5db; /* gray-300 */
+  --text-color: #171717; /* gray-900 */
+  --focus-ring-color: #59aef9; /* matching primary button blue */
+  box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.15);
+  height: 2.125em;
+  /* Background and text */
+  background-color: var(--background-color);
+  color: var(--text-color);
+  /* Border */
+  border: 1px solid var(--border-color);
+  border-radius: 0.125em; /* rounded-xs, matching buttons */
+  background-clip: padding-box;
+  /* Padding - px-4 py-2 */
+  padding: 0.25em 0.5em;
+  /* Focus state */
+}
+.elementary-text-field:focus-within {
+  outline: none;
+  border-color: var(--focus-ring-color);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus-ring-color) 30%, transparent), inset 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+.elementary-text-field {
+  /* Disabled state */
+}
+.elementary-text-field:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/*
+ * Standalone Elementary-style tags. No framework or other stylesheet required.
+ * Override --elementary-tag-* properties to customize the appearance.
+ *
+ * <span class="elementary-tag">
+ *   <span class="elementary-tag__label">Books</span>
+ *   <button class="elementary-tag__remove" type="button" aria-label="Remove Books">×</button>
+ * </span>
+ *
+ * Omit the remove button for a plain tag. Wire removal in your application.
+ */
+.elementary-tag {
+  --elementary-tag-background: var(--secondary, #eeeae3);
+  --elementary-tag-color: var(--secondary-foreground, #1c1917);
+  --elementary-tag-radius: min(var(--radius-md, 0.28rem), 8px);
+  --elementary-tag-focus-color: var(--ring, #3689e6);
+  --elementary-tag-shadow:
+  	inset 0 0 0 1px rgb(255 255 255 / 5%),
+  	inset 0 1px 0 rgb(255 255 255 / 45%),
+  	inset 0 -1px 0 rgb(255 255 255 / 15%),
+  	0 1px 2px rgb(0 0 0 / 15%);
+  gap: 0.25rem;
+  width: fit-content;
+  max-width: 100%;
+  height: 1.5rem;
+  padding: 0 0.5rem;
+  border-color: rgb(0 0 0/20%);
+  background-color: var(--elementary-tag-background);
+  color: var(--elementary-tag-color);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  cursor: pointer;
+}
+
+.elementary-tag,
+.elementary-tag__remove {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: var(--elementary-tag-radius);
+  background-clip: padding-box;
+  box-shadow: var(--elementary-tag-shadow);
+  font-family: inherit;
+  font-weight: 500;
+  text-shadow: 0 1px white;
+  white-space: nowrap;
+  outline: none;
+  user-select: none;
+  transition: color 150ms, background-color 150ms, border-color 150ms, box-shadow 150ms, opacity 150ms;
+}
+
+.elementary-tag:hover {
+  background-color: color-mix(in srgb, var(--elementary-tag-background) 80%, transparent);
+}
+
+.elementary-tag:has(> .elementary-tag__remove) {
+  padding-right: 0;
+}
+
+.elementary-tag__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.elementary-tag__remove {
+  --elementary-tag-shadow: 0 0 0 transparent;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0 0 0 -0.25rem;
+  padding: 0;
+  appearance: none;
+  border-color: transparent;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.elementary-tag__remove:hover {
+  background-color: var(--elementary-tag-background);
+  opacity: 1;
+}
+
+.elementary-tag:focus-visible,
+.elementary-tag__remove:focus-visible {
+  border-color: var(--elementary-tag-focus-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--elementary-tag-focus-color) 30%, transparent), var(--elementary-tag-shadow);
+}
+
+.elementary-tag:active,
+.elementary-tag__remove:active {
+  --elementary-tag-shadow: inset 0 0 0 1px rgb(0 0 0 / 5%), 0 1px 0 rgb(255 255 255 / 30%);
+}
+
+.elementary-tag:is(:disabled, [aria-disabled=true], [data-disabled]),
+.elementary-tag:has(:disabled),
+.elementary-tag__remove:is(:disabled, [aria-disabled=true], [data-disabled]) {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.elementary-tag svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  flex-shrink: 0;
+  pointer-events: none;
+}
