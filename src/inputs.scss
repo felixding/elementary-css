@@ -1,0 +1,43 @@
+/* Elementary Input Styles */
+
+  /*@apply w-full bg-white border border-gray-300 text-gray-900 px-4 py-2 rounded-xs focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50;*/
+
+/* Shared between browser extension and Rails app */
+/* Uses CSS custom properties for runtime theming + SCSS for enhanced features */
+
+.elementary-text-field {
+  --background-color: #ffffff;
+  --border-color: #d1d5db; /* gray-300 */
+  --text-color: #171717; /* gray-900 */
+  --focus-ring-color: #59aef9; /* matching primary button blue */
+
+  box-shadow: 0 1px 1px 0 rgba(0,0,0,.15);
+  height: 2.125em;
+
+  /* Background and text */
+  background-color: var(--background-color);
+  color: var(--text-color);
+
+  /* Border */
+  border: 1px solid var(--border-color);
+  border-radius: 0.125em; /* rounded-xs, matching buttons */
+  background-clip: padding-box;
+
+  /* Padding - px-4 py-2 */
+  padding: 0.25em 0.5em;
+
+  /* Focus state */
+  &:focus-within {
+    outline: none;
+    border-color: var(--focus-ring-color);
+    box-shadow:
+      0 0 0 2px color-mix(in srgb, var(--focus-ring-color) 30%, transparent),
+      inset 0 1px 2px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Disabled state */
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

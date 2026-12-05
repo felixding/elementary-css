@@ -1,0 +1,117 @@
+/*
+ * Standalone Elementary-style tags. No framework or other stylesheet required.
+ * Override --elementary-tag-* properties to customize the appearance.
+ *
+ * <span class="elementary-tag">
+ *   <span class="elementary-tag__label">Books</span>
+ *   <button class="elementary-tag__remove" type="button" aria-label="Remove Books">×</button>
+ * </span>
+ *
+ * Omit the remove button for a plain tag. Wire removal in your application.
+ */
+.elementary-tag {
+	--elementary-tag-background: var(--secondary, #eeeae3);
+	--elementary-tag-color: var(--secondary-foreground, #1c1917);
+	--elementary-tag-radius: min(var(--radius-md, 0.28rem), 8px);
+	--elementary-tag-focus-color: var(--ring, #3689e6);
+	--elementary-tag-shadow:
+		inset 0 0 0 1px rgb(255 255 255 / 5%),
+		inset 0 1px 0 rgb(255 255 255 / 45%),
+		inset 0 -1px 0 rgb(255 255 255 / 15%),
+		0 1px 2px rgb(0 0 0 / 15%);
+
+	gap: 0.25rem;
+	width: fit-content;
+	max-width: 100%;
+	height: 1.5rem;
+	padding: 0 0.5rem;
+	border-color: rgb(0 0 0 / 20%);
+	background-color: var(--elementary-tag-background);
+	color: var(--elementary-tag-color);
+	font-size: 0.75rem;
+	line-height: 1rem;
+	cursor: pointer;
+}
+
+.elementary-tag,
+.elementary-tag__remove {
+	box-sizing: border-box;
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	border-width: 1px;
+	border-style: solid;
+	border-radius: var(--elementary-tag-radius);
+	background-clip: padding-box;
+	box-shadow: var(--elementary-tag-shadow);
+	font-family: inherit;
+	font-weight: 500;
+	text-shadow: 0 1px white;
+	white-space: nowrap;
+	outline: none;
+	user-select: none;
+	transition: color 150ms, background-color 150ms, border-color 150ms, box-shadow 150ms, opacity 150ms;
+}
+
+.elementary-tag:hover {
+	background-color: color-mix(in srgb, var(--elementary-tag-background) 80%, transparent);
+}
+
+.elementary-tag:has(> .elementary-tag__remove) {
+	padding-right: 0;
+}
+
+.elementary-tag__label {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.elementary-tag__remove {
+	--elementary-tag-shadow: 0 0 0 transparent;
+
+	width: 1.25rem;
+	height: 1.25rem;
+	margin: 0 0 0 -0.25rem;
+	padding: 0;
+	appearance: none;
+	border-color: transparent;
+	background: transparent;
+	color: inherit;
+	font-size: inherit;
+	line-height: inherit;
+	opacity: 0.6;
+	cursor: pointer;
+}
+
+.elementary-tag__remove:hover {
+	background-color: var(--elementary-tag-background);
+	opacity: 1;
+}
+
+.elementary-tag:focus-visible,
+.elementary-tag__remove:focus-visible {
+	border-color: var(--elementary-tag-focus-color);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--elementary-tag-focus-color) 30%, transparent), var(--elementary-tag-shadow);
+}
+
+.elementary-tag:active,
+.elementary-tag__remove:active {
+	--elementary-tag-shadow: inset 0 0 0 1px rgb(0 0 0 / 5%), 0 1px 0 rgb(255 255 255 / 30%);
+}
+
+.elementary-tag:is(:disabled, [aria-disabled="true"], [data-disabled]),
+.elementary-tag:has(:disabled),
+.elementary-tag__remove:is(:disabled, [aria-disabled="true"], [data-disabled]) {
+	opacity: 0.5;
+	pointer-events: none;
+	cursor: not-allowed;
+}
+
+.elementary-tag svg {
+	width: 0.75rem;
+	height: 0.75rem;
+	flex-shrink: 0;
+	pointer-events: none;
+}
