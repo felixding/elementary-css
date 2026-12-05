@@ -5,9 +5,9 @@ Shared web styles for buttons, text fields, and tags. They use the existing `.el
 Load the stylesheet before your project's overrides.
 
 ```html
-<link rel="stylesheet" href="https://felixding.github.io/elementary-css/v1/elementary.css" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/felixding/elementary-css@css-v1/elementary.css" referrerpolicy="no-referrer">
 ```
 
-Edit `src/` and push to `master`. GitHub Actions compiles the stylesheet and deploys it to the same URL. Keep existing classes working on `v1` so deployed sites can pick up updates safely.
+Edit `src/` and push to `master`. GitHub Actions builds the stylesheet and updates the `css-v1` branch served by jsDelivr. Cached copies can take up to 12 hours to refresh. Keep existing classes working on `css-v1` so deployed sites can pick up updates safely.
 
 To build locally, run `npm ci` and `npm run build`. The output is `dist/v1/elementary.css`.
